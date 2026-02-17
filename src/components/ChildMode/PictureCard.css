@@ -1,0 +1,153 @@
+.picture-card {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  background: white;
+}
+
+.picture-card:hover {
+  transform: scale(1.05);
+}
+
+.picture-card:active {
+  transform: scale(0.98);
+}
+
+.picture-card-animating {
+  animation: bounce 0.6s ease;
+}
+
+.picture-card-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.picture-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.picture-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(102, 126, 234, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sound-waves {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.wave {
+  width: 12px;
+  height: 40px;
+  background: white;
+  border-radius: 8px;
+  animation: wave 1s ease-in-out infinite;
+}
+
+.wave:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.wave:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.wave:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.picture-card-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  padding: 32px 24px 24px;
+  text-align: center;
+}
+
+.picture-card-label h2 {
+  color: white;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.tap-hint {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.25rem;
+  font-weight: 600;
+  animation: pulse-hint 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes wave {
+  0%, 100% {
+    height: 40px;
+  }
+  50% {
+    height: 60px;
+  }
+}
+
+@keyframes pulse-hint {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Focus styles for accessibility */
+.picture-card:focus-visible {
+  outline: 4px solid #667eea;
+  outline-offset: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .picture-card-label h2 {
+    font-size: 2rem;
+  }
+
+  .tap-hint {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .picture-card-label h2 {
+    font-size: 1.5rem;
+  }
+
+  .tap-hint {
+    font-size: 0.875rem;
+  }
+}

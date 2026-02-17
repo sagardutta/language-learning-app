@@ -1,0 +1,44 @@
+.parent-mode {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  min-height: 100vh;
+}
+
+.parent-mode-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.parent-mode-header h1 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.parent-mode-description {
+  font-size: 1rem;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.add-new-section {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .parent-mode {
+    padding: 16px;
+  }
+
+  .parent-mode-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .parent-mode-description {
+    font-size: 0.9375rem;
+  }
+}

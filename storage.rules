@@ -1,0 +1,70 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if user owns the file
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Helper function to validate file size (max 10MB)
+    function validFileSize() {
+      return request.resource.size < 10 * 1024 * 1024;
+    }
+
+    // Helper function to validate image file types
+    function validImageType() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    // Helper function to validate audio file types
+    function validAudioType() {
+      return request.resource.contentType.matches('audio/.*');
+    }
+
+    // Demo files - publicly readable, admin-only write
+    match /demo/{allPaths=**} {
+      // Anyone can read demo files (for guest users)
+      allow read: if true;
+
+      // Only authenticated users can write demo audio files
+      // In production, restrict this to admin users only
+      allow write: if isAuthenticated() &&
+                      validFileSize() &&
+                      validAudioType();
+    }
+
+    // User files - each user has their own private storage
+    match /users/{userId}/{allPaths=**} {
+      // Users can read their own files
+      allow read: if isOwner(userId);
+
+      // Users can write to their images folder
+      match /images/{imageName} {
+        allow write: if isOwner(userId) &&
+                        validFileSize() &&
+                        validImageType();
+      }
+
+      // Users can write to their audio folder
+      match /audio/{audioName} {
+        allow write: if isOwner(userId) &&
+                        validFileSize() &&
+                        validAudioType();
+      }
+
+      // Users can delete their own files
+      allow delete: if isOwner(userId);
+    }
+
+    // Deny all other access by default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,47 @@
+.pair-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pair-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.pair-card-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background-color: #f0f0f0;
+}
+
+.pair-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pair-card-content {
+  padding: 16px;
+}
+
+.pair-card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.pair-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pair-card-actions button {
+  width: 100%;
+}
